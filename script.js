@@ -70,24 +70,29 @@ document.getElementById("openBtn").addEventListener("click", event => {
   }, 1000);
 });
 
-/* After the card appears, glide slowly down to the very end; any touch or scroll by the guest stops it */
+/* After the card appears: glide slowly down to the very end, then back up to the photo in about a second.
+   Any touch or scroll by the guest stops it. */
 function glideDown() {
   const root = document.documentElement;
-  const target = root.scrollHeight - window.innerHeight;
-  const start = window.scrollY, distance = target - start, duration = Math.max(9000, distance * 14);
-  if (distance <= 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let stopped = false, t0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let stopped = false;
   const stop = () => { stopped = true; root.style.scrollBehavior = ""; };
   ["wheel", "touchstart", "keydown", "mousedown"].forEach(type =>
     addEventListener(type, stop, { once: true, passive: true }));
   root.style.scrollBehavior = "auto";
-  const step = now => {
-    if (stopped) return;
-    t0 = t0 || now;
-    const p = Math.min((now - t0) / duration, 1);
-    const eased = (1 - Math.cos(Math.PI * p)) / 2;
-    window.scrollTo(0, start + distance * eased);
-    if (p < 1) requestAnimationFrame(step); else stop();
+  const move = (to, duration, done) => {
+    const from = window.scrollY, distance = to - from;
+    if (Math.abs(distance) < 2) return done && done();
+    let t0;
+    const step = now => {
+      if (stopped) return;
+      t0 = t0 || now;
+      const p = Math.min((now - t0) / duration, 1);
+      window.scrollTo(0, from + distance * (1 - Math.cos(Math.PI * p)) / 2);
+      if (p < 1) requestAnimationFrame(step); else if (done) done();
+    };
+    requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  const bottom = root.scrollHeight - window.innerHeight;
+  move(bottom, Math.max(9000, bottom * 14), () => move(0, 1000, stop));
 }
