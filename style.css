@@ -10,7 +10,7 @@ body{background:var(--forest);color:var(--ivory);font:500 18px/1.6 var(--en);tex
 .lead{font-size:clamp(18px,3vw,23px)}
 .hero-names{font:500 clamp(52px,11vw,104px)/1.05 var(--en)}
 .hero-names span{display:block;font-size:.5em;color:var(--gold)}
-.hero{transition:opacity 1.3s ease}
+.hero{transition:opacity 1s ease}
 .hero.hide{opacity:0}
 .btn{display:inline-block;padding:12px 32px;border:1px solid var(--gold);outline:1px solid var(--gold-soft);outline-offset:3px;color:var(--ivory);font-size:18px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--gold);color:var(--forest)}

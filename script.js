@@ -66,15 +66,15 @@ document.getElementById("openBtn").addEventListener("click", event => {
   setTimeout(() => {
     document.body.classList.add("opened");
     window.scrollTo(0, 0);
-    setTimeout(glideDown, 2600);
-  }, 1300);
+    setTimeout(glideDown, 1000);
+  }, 1000);
 });
 
-/* After the card appears, glide slowly down to the details; any touch or scroll by the guest stops it */
+/* After the card appears, glide slowly down to the very end; any touch or scroll by the guest stops it */
 function glideDown() {
   const root = document.documentElement;
-  const target = Math.max(0, document.querySelector(".panel").offsetTop - 70);
-  const start = window.scrollY, distance = target - start, duration = 7000;
+  const target = root.scrollHeight - window.innerHeight;
+  const start = window.scrollY, distance = target - start, duration = Math.max(9000, distance * 14);
   if (distance <= 0 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let stopped = false, t0;
   const stop = () => { stopped = true; root.style.scrollBehavior = ""; };
@@ -85,7 +85,7 @@ function glideDown() {
     if (stopped) return;
     t0 = t0 || now;
     const p = Math.min((now - t0) / duration, 1);
-    const eased = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    const eased = (1 - Math.cos(Math.PI * p)) / 2;
     window.scrollTo(0, start + distance * eased);
     if (p < 1) requestAnimationFrame(step); else stop();
   };
