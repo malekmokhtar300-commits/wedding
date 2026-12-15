@@ -66,5 +66,5 @@ document.getElementById("openBtn").addEventListener("click", event => {
   setTimeout(() => {
     document.body.classList.add("opened");
     window.scrollTo(0, 0);
-  }, 900);
+  }, 1300);
 });

@@ -10,7 +10,7 @@ body{background:var(--forest);color:var(--ivory);font:500 18px/1.6 var(--en);tex
 .lead{font-size:clamp(18px,3vw,23px)}
 .hero-names{font:500 clamp(52px,11vw,104px)/1.05 var(--en)}
 .hero-names span{display:block;font-size:.5em;color:var(--gold)}
-.hero{transition:opacity 1s ease}
+.hero{transition:opacity 1.3s ease}
 .hero.hide{opacity:0}
 .btn{display:inline-block;padding:12px 32px;border:1px solid var(--gold);outline:1px solid var(--gold-soft);outline-offset:3px;color:var(--ivory);font-size:18px;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:var(--gold);color:var(--forest)}
@@ -55,6 +55,8 @@ b{color:var(--gold);font-weight:400}
 @media(max-width:420px){.card{padding-inline:8px}.panel{margin-inline:6px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#petals{display:none}.hero{transition:none}}
 body.opened .screen{display:none}
-body.opened .card{display:block;animation:reveal 1.4s ease both}
-@keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){body.opened .card{animation:none}}
+body.opened .card{display:block}
+body.opened .photo{animation:drift 3s cubic-bezier(.22,.61,.36,1) both}
+body.opened .panel{animation:drift 3s cubic-bezier(.22,.61,.36,1) 1s both}
+@keyframes drift{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.opened .photo,body.opened .panel{animation:none}}
