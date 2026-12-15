@@ -56,7 +56,7 @@ function createPetals() {
   }
 }
 
-/* Open invitation */
+/* Open invitation: the card stays hidden until the guest taps the button */
 document.getElementById("openBtn").addEventListener("click", event => {
   event.preventDefault();
   clearTimeout(autoScroll);
@@ -64,7 +64,7 @@ document.getElementById("openBtn").addEventListener("click", event => {
   createPetals();
   hero.classList.add("hide");
   setTimeout(() => {
-    hero.style.display = "none";
-    document.getElementById("invitation").scrollIntoView();
-  }, 1000);
+    document.body.classList.add("opened");
+    window.scrollTo(0, 0);
+  }, 900);
 });

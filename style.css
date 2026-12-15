@@ -16,7 +16,7 @@ body{background:var(--forest);color:var(--ivory);font:500 18px/1.6 var(--en);tex
 .btn:hover{background:var(--gold);color:var(--forest)}
 :focus-visible{outline:2px solid var(--ivory);outline-offset:5px}
 
-.card{max-width:620px;margin:0 auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom));scroll-margin-top:0}
+.card{display:none;max-width:620px;margin:0 auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom));scroll-margin-top:0}
 .photo{border:1px solid var(--gold-soft);line-height:0}
 .photo img{width:100%;height:auto}
 .panel{position:relative;z-index:1;margin:-28px 12px 0;padding:76px 22px 38px;background:var(--panel);border:1px solid var(--gold);box-shadow:0 18px 45px rgba(0,0,0,.45)}
@@ -54,3 +54,7 @@ b{color:var(--gold);font-weight:400}
 @keyframes fall{10%{opacity:.6}100%{transform:translate(70px,110vh) rotate(360deg);opacity:0}}
 @media(max-width:420px){.card{padding-inline:8px}.panel{margin-inline:6px;padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#petals{display:none}.hero{transition:none}}
+body.opened .screen{display:none}
+body.opened .card{display:block;animation:reveal 1.4s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.opened .card{animation:none}}
